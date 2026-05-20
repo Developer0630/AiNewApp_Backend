@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
 const adminController = require('../controllers/adminController');
-const { isAdmin } = require('../middlewares/authMiddleware'); 
+const { isAdmin } = require('../middleware/authMiddleware'); 
 
-router.get('/admin/stats', isAdmin, adminController.getSystemStats);
-router.post('/admin/toggle-ai', isAdmin, adminController.toggleAiSystem);
-router.delete('/admin/comments/:id', isAdmin, adminController.deleteCommentByAdmin);
-router.get('/admin/all-comments', isAdmin, adminController.getAllComments);
+router.get('/stats', isAdmin, adminController.getSystemStats);
+router.get('/all-comments', isAdmin, adminController.getAllComments);
+router.delete('/comment/:id', isAdmin, adminController.deleteCommentByAdmin);
+router.post('/toggle-ai', isAdmin, adminController.toggleAiSystem);
 
 module.exports = router;

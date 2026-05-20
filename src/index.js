@@ -4,7 +4,7 @@ const cors = require('cors');
 const morgan = require('morgan');
 const mongoose = require('mongoose'); // Thêm dòng này
 
-const adminController = require('./controllers/adminController');
+const adminRoutes = require('./routes/adminRoutes');
 const newsRoutes = require('./routes/newsRoutes');
 const aiRoutes = require('./routes/aiRoutes');
 const bookmarkRoutes = require('./routes/bookmarkRoutes'); // Thêm dòng này
@@ -30,6 +30,7 @@ app.use('/api', newsRoutes);
 app.use('/api', aiRoutes);
 app.use('/api', bookmarkRoutes);
 app.use('/api', commentRoutes); // Thêm dòng này
+app.use('/api/admin', adminRoutes);
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
