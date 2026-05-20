@@ -4,16 +4,17 @@ const cors = require('cors');
 const morgan = require('morgan');
 const mongoose = require('mongoose'); // Thêm dòng này
 
+const adminController = require('./controllers/adminController');
 const newsRoutes = require('./routes/newsRoutes');
 const aiRoutes = require('./routes/aiRoutes');
 const bookmarkRoutes = require('./routes/bookmarkRoutes'); // Thêm dòng này
 const authRoutes = require('./routes/authRoutes');
 const commentRoutes = require('./routes/commentRoutes'); // Thêm dòng này
 const app = express();
-
 app.use(cors()); 
 app.use(express.json()); 
 app.use(morgan('dev')); 
+
 
 // === KẾT NỐI MONGODB ===
 mongoose.connect(process.env.MONGO_URI)
@@ -30,6 +31,7 @@ app.use('/api', aiRoutes);
 app.use('/api', bookmarkRoutes);
 app.use('/api', commentRoutes); // Thêm dòng này
 const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
     console.log(`Server đang chạy tại: http://localhost:${PORT}`);
 });

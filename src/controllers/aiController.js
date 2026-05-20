@@ -1,15 +1,19 @@
+const adminController = require('./adminController');
 const axios = require('axios');
 const Bookmark = require('../models/bookmark');
 exports.summarize = async (req, res) => {
     try {
         const { title, description, url: articleUrl } = req.body;
         const apiKey = process.env.GEMINI_API_KEY;
-        const adminController = require('./adminController');
+        
         // Kiểm tra trạng thái AI trước khi gọi API để tránh lãng phí request và giúp App Android hiển thị thông báo rõ ràng hơn
         if (!adminController.checkAiStatus()) {
+            console.log("[ADMIN CONTROL] AI đang bị Admin khóa bảo trì.");
             return res.json({
                 summary: "Hệ thống AI hiện đang tạm đóng bởi ban quản trị để bảo trì hạn ngạch.",
-                difficulty: "Bảo trì", tech_stack: ["Hệ thống"], key_takeaway: "Bro xem trực tiếp bài báo nhé!"
+                difficulty: "Bảo trì", 
+                tech_stack: ["Hệ thống"], 
+                key_takeaway: "xem trực tiếp bài báo !"
             });
         }
         // Trước khi gọi AI, kiểm tra xem đã có phân tích nào cho URL này chưa để tiết kiệm request và tăng tốc độ phản hồi
